@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Shopping Cart | Campus Marketplace</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #243247;
+        }
+
+        header {
+            background: #243247;
+            color: white;
+            padding: 20px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        section {
+            background: white;
+            padding: 24px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #0000000d;
+        }
+
+        h1, h2 {
+            margin-top: 0;
+        }
+
+        input {
+            padding: 10px;
+            border: 1px solid #ccd2da;
+            border-radius: 6px;
+            width: 110px;
+        }
+
+        button, .checkout {
+            border: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            background: #315fa8;
+            color: white;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        button:hover, .checkout:hover {
+            opacity: 0.85;
+        }
+
+        .remove {
+            background: #bc3945;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px 10px;
+            border-bottom: 1px solid #e4e7ec;
+            text-align: left;
+        }
+
+        th {
+            background: #f0f3f7;
+        }
+
+        .summary {
+            text-align: right;
+            margin-top: 25px;
+        }
+
+        #error-banner {
+            display: none;
+            background: #fde8e8;
+            color: #a32222;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        #message {
+            color: #237044;
+        }
+
+        form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="/">Campus Marketplace</a>
+</header>
+
+<main>
+    <h1>Shopping Cart</h1>
+
+    <div id="error-banner" role="alert"></div>
+
+    <section>
+        <h2>Add a Product</h2>
+
+        <form id="add-form">
+            <label for="product-id">Product ID</label>
+
+            <input type="number"
+                   id="product-id"
+                   min="1"
+                   required>
+
+            <label for="quantity">Quantity</label>
+
+            <input type="number"
+                   id="quantity"
+                   min="1"
+                   value="1"
+                   required>
+
+            <button type="submit">Add to Cart</button>
+        </form>
+
+        <p id="message" role="status"></p>
+    </section>
+
+    <section>
+        <h2>Your Cart Items</h2>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product ID</th>
+                        <th>Unit Price</th>
+                        <th>Quantity</th>
+                        <th>Subtotal</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="cart-items"></tbody>
+            </table>
+        </div>
+
+        <div class="summary">
+            <h2>Total: $<span id="cart-total">0.00</span></h2>
+
+            <a href="/catalog/" class="checkout">
+                Continue Shopping
+            </a>
+
+            <a href="/orders/" class="checkout">
+                Checkout
+            </a>
+        </div>
+    </section>
+</main>
+
+<script src="/app.js"></script>
+<script src="cart.js"></script>
+
+</body>
+</html>
